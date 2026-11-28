@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacific Waters O.P S.A.S. — Operador Portuario en Buenaventura</title>
+  <meta name="description" content="Operador portuario en Buenaventura. Comercialización de agua a motonaves u otros clientes.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/isotipo-blanco-c1143.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Hero layout specifics */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 60px;
+      }
+    }
+    .hero-carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .hero-indicator-btn {
+      background: none;
+      border: none;
+      padding: 8px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .indicator-bar {
+      height: 4px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    /* Steps layout */
+    .steps-container {
+      position: relative;
+      margin-top: 48px;
+    }
+    .steps-line {
+      display: none;
+      position: absolute;
+      top: 32px;
+      left: 64px;
+      right: 64px;
+      width: calc(100% - 128px);
+      height: 2px;
+      z-index: 1;
+    }
+    @media (min-width: 992px) {
+      .steps-line {
+        display: block;
+      }
+    }
+    .step-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .step-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--azul-oceano);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(22, 53, 81, 0.08);
+    }
+    /* Collage Nosotros */
+    .collage-wrapper {
+      position: relative;
+      min-height: 540px;
+      overflow: hidden;
+    }
+    .collage-arc {
+      position: absolute;
+      top: -40px;
+      left: 170px;
+      width: 400px;
+      z-index: 1;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    @media (max-width: 991px) {
+      .collage-arc {
+        display: none;
+      }
+      .collage-wrapper {
+        min-height: auto;
+      }
+    }
+    .collage-main-img {
+      position: relative;
+      z-index: 2;
+      width: 82%;
+      border-radius: 24px;
+      box-shadow: var(--shadow-photo);
+    }
+    .collage-inset-img {
+      position: absolute;
+      bottom: -24px;
+      right: 0;
+      width: 58%;
+      border-radius: 16px;
+      border: 8px solid var(--blanco-calido);
+      box-shadow: 0 16px 32px rgba(22, 53, 81, 0.2);
+      z-index: 3;
+    }
+    .collage-badge {
+      position: absolute;
+      top: 48px;
+      right: 18px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(22, 53, 81, 0.16);
+      z-index: 4;
+    }
+    @media (max-width: 767px) {
+      .collage-badge {
+        right: auto;
+        left: 16px;
+        top: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER (Dark on Home) ==================== -->
+  <header class="site-header header-dark">
+    <div class="container header-inner">
+      <a href="index.html" class="header-logo" aria-label="Pacific Waters Inicio">
+        <img src="assets/logos/logo-vertical-blanco-4a762.svg" alt="Pacific Waters OP Logo" width="60" height="86">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-desktop">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <div class="dropdown">
+          <a href="servicios.html" class="nav-link">
+            Servicios
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="servicio-agua.html" class="dropdown-item">01 · Suministro de agua</a>
+            <a href="servicio-abastecimiento.html" class="dropdown-item">02 · Abastecimiento marítimo</a>
+            <a href="servicio-operaciones.html" class="dropdown-item">03 · Operaciones portuarias</a>
+            <a href="servicio-maritimos.html" class="dropdown-item">04 · Servicios marítimos</a>
+            <a href="servicio-ambiental.html" class="dropdown-item">05 · Gestión ambiental</a>
+            <a href="servicio-tecnicos.html" class="dropdown-item">06 · Servicios técnicos</a>
+            <a href="servicio-logistica.html" class="dropdown-item">07 · Logística portuaria</a>
+          </div>
+        </div>
+        <a href="nosotros.html" class="nav-link">Nosotros</a>
+        <a href="nosotros.html#certificaciones" class="nav-link">Certificaciones</a>
+        <a href="contacto.html" class="nav-link">Contáctanos</a>
+      </nav>
+
+      <!-- Desktop Header CTA -->
+      <div style="display: none; align-items: center; gap: 20px;" class="desktop-cta">
+        <a href="contacto.html" class="btn btn-primary" style="padding: 12px 24px; font-size: 0.9375rem;">
+          Solicitar cotización
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileToggle" class="mobile-toggle" aria-label="Abrir menú">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <style>
+    @media (min-width: 992px) {
+      .desktop-cta { display: flex !important; }
+    }
+  </style>
+
+  <!-- ==================== MOBILE MENU OVERLAY ==================== -->
+  <div id="mobileNav" class="mobile-nav-overlay">
+    <div>
+      <div class="mobile-menu-header">
+        <img src="assets/logos/logo-vertical-blanco-movil-845d2.svg" alt="Pacific Waters" height="50">
+        <button id="mobileClose" class="mobile-close-btn" aria-label="Cerrar menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-links">
+        <li class="mobile-nav-item">
+          <a href="index.html" class="mobile-nav-link active">
+            <span>Inicio</span>
+            <svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ambar-boya)" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="servicios.html" class="mobile-nav-link">
+            <span>Servicios</span>
+            <svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="nosotros.html" class="mobile-nav-link">
+            <span>Nosotros</span>
+            <svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="nosotros.html#certificaciones" class="mobile-nav-link">
+            <span>Certificaciones</span>
+            <svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li class="mobile-nav-item">
+          <a href="contacto.html" class="mobile-nav-link">
+            <span>Contáctanos</span>
+            <svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <a href="contacto.html" class="btn btn-primary" style="width: 100%; margin-bottom: 24px;">
+        Solicitar cotización
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p style="color: rgba(255,255,255,0.85); font-size: 0.875rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <img src="assets/icons/ubicacion-blanco-a2f73.svg" alt="" width="16" height="16">
+        Buenaventura, Valle del Cauca · Colombia
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION (Carousel) ==================== -->
+  <section class="hero-section">
+    <div class="hero-slider-bg">
+      <div class="hero-slide active" style="background-image: url('assets/img/hero-1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/img/hero-2.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/img/hero-3.jpg');"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="glass-pill">
+            <img src="assets/icons/ancla-blanco-85c3c.svg" alt="" width="16" height="16">
+            OPERADOR PORTUARIO · BUENAVENTURA, COLOMBIA
+          </div>
+          <h1 class="h1" style="color: #FFFFFF; max-width: 760px; margin-bottom: 24px;">
+            Todo lo que necesitas, en <span class="highlight-ocean">un solo operador</span>
+          </h1>
+          <p class="body-l" style="color: rgba(255, 255, 255, 0.9); max-width: 620px; margin-bottom: 36px;">
+            Suministro de agua potable a motonaves y demás servicios portuarios, marítimos y logísticos que su operación requiere.
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <a href="contacto.html" class="btn btn-primary">
+              Solicitar cotización
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="servicios.html" class="btn btn-outline-light">
+              Ver servicios
+            </a>
+          </div>
+
+
+        </div>
+
+        <!-- Glass Feature Card on Hero -->
+        <div style="display: flex; justify-content: flex-end;">
+          <div class="hero-glass-card">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--ambar-boya); display: flex; align-items: center; justify-content: center;">
+                <img src="assets/icons/gota-hero-87245.svg" alt="" width="22" height="22">
+              </div>
+              <span class="eyebrow" style="color: var(--ambar-boya); font-size: 0.75rem;">SERVICIO PRINCIPAL</span>
+            </div>
+            <h4 class="h4" style="color: #FFFFFF; margin-bottom: 12px;">
+              Suministro y comercialización de agua
+            </h4>
+            <p class="body-s" style="color: rgba(255, 255, 255, 0.85); margin-bottom: 20px;">
+              Agua potable para motonaves y agua cruda y potable para clientes comerciales e industriales.
+            </p>
+            <a href="servicio-agua.html" class="btn-link" style="color: var(--azul-oceano);">
+              Ver servicio
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave divider at bottom -->
+    <div class="wave-divider">
+      <svg preserveAspectRatio="none" viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 40C200 84 420 92 640 60C860 28 1060 0 1260 14C1340 20 1400 32 1440 40V96H0V40Z" fill="#FAF6F5" fill-opacity="0.35"/>
+        <path d="M0 56C180 96 360 100 560 72C800 38 980 4 1200 20C1310 28 1390 44 1440 56V96H0V56Z" fill="#FAF6F5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 01 · SERVICIOS SECTION ==================== -->
+  <section class="section-py" style="background-color: var(--blanco-calido);">
+    <div class="container">
+      <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 56px;">
+        <div style="display: flex; flex-direction: column; md:flex-row; justify-content: space-between; align-items: flex-start; gap: 24px;">
+          <div>
+            <span class="eyebrow">01 · SERVICIOS</span>
+            <h2 class="h2" style="max-width: 640px; margin-top: 12px;">
+              <span class="highlight-blue">Un solo operador</span> para el buque, la carga y el puerto
+            </h2>
+          </div>
+          <div style="max-width: 440px;">
+            <p class="body-m" style="color: var(--gris-acero); margin-bottom: 20px;">
+              Como operador portuario registrado, atendemos lo que su operación necesita en Buenaventura: en el muelle, a bordo y en tierra.
+            </p>
+            <a href="servicios.html" class="btn btn-secondary">
+              Ver todos los servicios
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Panel: Servicio Principal de Agua -->
+      <div class="featured-water-card">
+        <!-- Photo Side with Inset -->
+        <div class="featured-water-photo">
+          <img src="assets/img/inicio-foto-agua.jpg" alt="Suministro de agua potable" class="main-photo">
+          <div class="inset-photo">
+            <img src="assets/img/foto-manguera.jpg" alt="Operación de mangueras">
+          </div>
+        </div>
+
+        <!-- Content Side -->
+        <div class="featured-water-content">
+          <div class="featured-water-pill">
+            <img src="assets/icons/gota-insignia-103ec.svg" alt="" width="14" height="14">
+            <span>01 · SERVICIO PRINCIPAL</span>
+          </div>
+
+          <h3 class="featured-water-title">
+            Suministro y comercialización de agua
+          </h3>
+          <p class="featured-water-desc">
+            Agua cruda y potable para embarcaciones, operaciones portuarias y clientes comerciales e industriales: almacenamiento, transporte, distribución, embotellado, envasado y comercialización en sus diferentes presentaciones.
+          </p>
+
+          <!-- Glass Feature Tiles -->
+          <div class="featured-water-tiles">
+            <div class="featured-water-tile">
+              <img src="assets/icons/camion-blanco-7419a.svg" alt="" width="22" height="22">
+              <div>
+                <p class="tile-title">Carrotanque</p>
+                <p class="tile-sub">En muelle y fuera de él</p>
+              </div>
+            </div>
+            <div class="featured-water-tile">
+              <img src="assets/icons/gota-blanco-bd193.svg" alt="" width="22" height="22">
+              <div>
+                <p class="tile-title">Red de acueducto</p>
+                <p class="tile-sub">Para motonaves, según el atraque</p>
+              </div>
+            </div>
+            <div class="featured-water-tile">
+              <img src="assets/icons/botella-blanco.svg" alt="" width="22" height="22">
+              <div>
+                <p class="tile-title">Otros tipos de entrega</p>
+                <p class="tile-sub">Envasado y presentaciones</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-water-buttons">
+            <a href="contacto.html" class="btn btn-primary">
+              Cotizar suministro
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="servicio-agua.html" class="btn btn-outline-light">
+              Ver servicio
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Service Cards Grid -->
+      <div class="grid-3" style="gap: 24px;">
+        <!-- Card 02 -->
+        <div class="card-service">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="icon-circle" style="width: 52px; height: 52px;">
+              <img src="assets/icons/servicio02-d8bf1.svg" alt="" width="26" height="26">
+            </div>
+            <span class="eyebrow" style="color: var(--gris-acero);">02</span>
+          </div>
+          <h4 class="h4" style="margin-bottom: 12px;">Abastecimiento marítimo y combustibles</h4>
+          <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
+            Suministro de combustibles a buques, plataformas y artefactos navales, aprovisionamiento de embarcaciones, víveres, provisiones y elementos de consumo.
+          </p>
+          <a href="servicio-abastecimiento.html" class="btn-link">
+            Ver servicio
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="card-service">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="icon-circle" style="width: 52px; height: 52px;">
+              <img src="assets/icons/servicio03-a934b.svg" alt="" width="26" height="26">
+            </div>
+            <span class="eyebrow" style="color: var(--gris-acero);">03</span>
+          </div>
+          <h4 class="h4" style="margin-bottom: 12px;">Operaciones portuarias y manejo de carga</h4>
+          <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
+            Cargue y descargue, estiba y desestiba, manipulación de contenedores, graneles, almacenamiento, inspección, embalaje, pesaje y demás operaciones de carga.
+          </p>
+          <a href="servicio-operaciones.html" class="btn-link">
+            Ver servicio
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Card 04 -->
+        <div class="card-service">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="icon-circle" style="width: 52px; height: 52px;">
+              <img src="assets/icons/servicio04-f8ca7.svg" alt="" width="26" height="26">
+            </div>
+            <span class="eyebrow" style="color: var(--gris-acero);">04</span>
+          </div>
+          <h4 class="h4" style="margin-bottom: 12px;">Servicios marítimos y apoyo a embarcaciones</h4>
+          <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
+            Remolque, practicaje, dragado, amarre y desamarre, servicios de lancha, traslado de personal y materiales de apoyo, y asistencia operativa marítima.
+          </p>
+          <a href="servicio-maritimos.html" class="btn-link">
+            Ver servicio
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Card 05 -->
+        <div class="card-service">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="icon-circle" style="width: 52px; height: 52px;">
+              <img src="assets/icons/servicio05-a676a.svg" alt="" width="26" height="26">
+            </div>
+            <span class="eyebrow" style="color: var(--gris-acero);">05</span>
+          </div>
+          <h4 class="h4" style="margin-bottom: 12px;">Gestión ambiental y residuos marítimos</h4>
+          <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
+            Recepción, tratamiento y disposición final de residuos de embarcaciones, manejo de aguas de lastre, vertimientos, basuras, fumigación y descontaminación.
+          </p>
+          <a href="servicio-ambiental.html" class="btn-link">
+            Ver servicio
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Card 06 -->
+        <div class="card-service">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="icon-circle" style="width: 52px; height: 52px;">
+              <img src="assets/icons/servicio06-365fb.svg" alt="" width="26" height="26">
+            </div>
+            <span class="eyebrow" style="color: var(--gris-acero);">06</span>
+          </div>
+          <h4 class="h4" style="margin-bottom: 12px;">Mantenimiento, seguridad y servicios técnicos</h4>
+          <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
+            Reparación de contenedores, reparaciones menores, seguridad industrial, atención de emergencias, averías, inspecciones técnicas y toma de muestras.
+          </p>
+          <a href="servicio-tecnicos.html" class="btn-link">
+            Ver servicio
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Card 07 -->
+        <div class="card-service">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="icon-circle" style="width: 52px; height: 52px;">
+              <img src="assets/icons/servicio07-9ee1a.svg" alt="" width="26" height="26">
+            </div>
+            <span class="eyebrow" style="color: var(--gris-acero);">07</span>
+          </div>
+          <h4 class="h4" style="margin-bottom: 12px;">Logística portuaria y alquiler de equipos</h4>
+          <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
+            Alquiler de maquinaria y equipos, suministro de aparejos, manejo y reubicación de mercancías, porteo terrestre, clasificación, marcación y rotulación de carga.
+          </p>
+          <a href="servicio-logistica.html" class="btn-link">
+            Ver servicio
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ==================== 02 · RESPALDO SUPERTRANSPORTE ==================== -->
+  <section style="position: relative; background-color: var(--navy-dark); color: #FFFFFF; padding: clamp(80px, 9vw, 112px) 0; overflow: hidden;">
+    <img src="assets/img/respaldo-bg.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,33,54,.96) 0%, rgba(22,53,81,.86) 50%, rgba(42,111,151,.6) 100%); z-index: 2;"></div>
+
+    <div class="container" style="position: relative; z-index: 3;">
+      <div class="respaldo-grid">
+        <div>
+          <span class="eyebrow amber">RESPALDO</span>
+          <h2 class="h2" style="color: #FFFFFF; margin-top: 12px; margin-bottom: 24px; max-width: 620px;">
+            <span class="highlight-ocean">Operador portuario registrado</span> ante la Superintendencia de Transporte
+          </h2>
+          <p class="body-l" style="color: rgba(255, 255, 255, 0.85); max-width: 560px; margin-bottom: 36px;">
+            El registro nos habilita para prestar servicios de operación portuaria en la zona portuaria de Buenaventura. Es el respaldo con el que atendemos a cada cliente.
+          </p>
+          <a href="nosotros.html#certificaciones" class="btn btn-outline-light">
+            Ver más información
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#FFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Glass Registration Card -->
+        <div>
+          <div style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(16px); border-radius: 20px; padding: 32px 36px 28px; box-shadow: 0 24px 56px rgba(12,33,54,0.35);">
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px;">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--ambar-boya); display: flex; align-items: center; justify-content: center;">
+                <img src="assets/icons/escudo-6a040.svg" alt="" width="24" height="24">
+              </div>
+              <h5 class="h5" style="color: #FFFFFF;">Registro de Operador Portuario</h5>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.18);">
+                <span style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">N.º de registro</span>
+                <span style="font-weight: 600; font-size: 0.9375rem; color: #FFF;">2025082218393701</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.18);">
+                <span style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">Expedición</span>
+                <span style="font-weight: 600; font-size: 0.9375rem; color: #FFF;">24 de octubre de 2025</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.18);">
+                <span style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">Zona portuaria</span>
+                <span style="font-weight: 600; font-size: 0.9375rem; color: #FFF;">Buenaventura</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">Vigencia</span>
+                <span style="font-weight: 600; font-size: 0.9375rem; color: #FFF;">Hasta octubre de 2030</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 · CAPACIDADES (Stats) ==================== -->
+  <section class="section-py" style="background-color: #FFFFFF;">
+    <div class="container">
+      <div style="display: flex; flex-direction: column; md:flex-row; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 56px;">
+        <div>
+          <span class="eyebrow">02 · CAPACIDADES</span>
+          <h2 class="h2" style="margin-top: 12px;">
+            Capacidad para atender <span class="highlight-blue">su operación</span>
+          </h2>
+        </div>
+        <p class="body-m" style="color: var(--gris-acero); max-width: 420px;">
+          Datos verificables: lo que tenemos registrado y lo que podemos prestar hoy.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Stat Card 1 -->
+        <div class="card-stat">
+          <img src="assets/img/cifra-1.jpg" alt="Servicios de operación portuaria">
+          <div class="card-stat-content">
+            <div class="cifra">26</div>
+            <div style="width: 40px; height: 3px; background-color: var(--ambar-boya); margin: 12px 0 16px;"></div>
+            <p class="body-m" style="color: #FFFFFF;">Servicios de operación portuaria registrados</p>
+          </div>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="card-stat">
+          <img src="assets/img/cifra-2.jpg" alt="Líneas de servicio">
+          <div class="card-stat-content">
+            <div class="cifra">7</div>
+            <div style="width: 40px; height: 3px; background-color: var(--ambar-boya); margin: 12px 0 16px;"></div>
+            <p class="body-m" style="color: #FFFFFF;">Líneas de servicio para el buque, la carga y el puerto</p>
+          </div>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="card-stat">
+          <img src="assets/img/cifra-3.jpg" alt="Vigencia registro">
+          <div class="card-stat-content">
+            <div class="cifra">2030</div>
+            <div style="width: 40px; height: 3px; background-color: var(--ambar-boya); margin: 12px 0 16px;"></div>
+            <p class="body-m" style="color: #FFFFFF;">Registro de operador portuario vigente hasta octubre de 2030</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 · CÓMO TRABAJAMOS (Pasos) ==================== -->
+  <section class="section-py" style="background: var(--light-gradient);">
+    <div class="container" style="text-align: center;">
+      <span class="eyebrow">03 · CÓMO TRABAJAMOS</span>
+      <h2 class="h2" style="max-width: 760px; margin: 12px auto 64px;">
+        De la solicitud al servicio en <span class="highlight-blue">cinco pasos</span>
+      </h2>
+
+      <div class="steps-container">
+
+        <div class="grid-5 steps-grid">
+          <!-- Step 1 -->
+          <div class="step-item">
+            <div class="step-circle">
+              <img src="assets/icons/paso-correo-dc05d.svg" alt="" width="28" height="28">
+            </div>
+            <span class="eyebrow" style="margin-bottom: 8px;">PASO 01</span>
+            <h4 class="h4" style="margin-bottom: 8px;">Solicitud</h4>
+            <p class="body-s" style="color: var(--gris-acero);">
+              El cliente nos escribe con los datos de lo que necesita.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-item">
+            <div class="step-circle">
+              <img src="assets/icons/paso02-fa2e4.svg" alt="" width="28" height="28">
+            </div>
+            <span class="eyebrow" style="margin-bottom: 8px;">PASO 02</span>
+            <h4 class="h4" style="margin-bottom: 8px;">Planeación</h4>
+            <p class="body-s" style="color: var(--gris-acero);">
+              Revisamos disponibilidad y programamos el servicio.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-item">
+            <div class="step-circle">
+              <img src="assets/icons/paso03-a9265.svg" alt="" width="28" height="28">
+            </div>
+            <span class="eyebrow" style="margin-bottom: 8px;">PASO 03</span>
+            <h4 class="h4" style="margin-bottom: 8px;">Prestación</h4>
+            <p class="body-s" style="color: var(--gris-acero);">
+              Ejecutamos el servicio en el muelle, a bordo o donde el cliente lo requiera.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-item">
+            <div class="step-circle">
+              <img src="assets/icons/paso04-09b74.svg" alt="" width="28" height="28">
+            </div>
+            <span class="eyebrow" style="margin-bottom: 8px;">PASO 04</span>
+            <h4 class="h4" style="margin-bottom: 8px;">Facturación</h4>
+            <p class="body-s" style="color: var(--gris-acero);">
+              Emitimos la cuenta de cobro con el detalle de lo prestado.
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-item">
+            <div class="step-circle">
+              <img src="assets/icons/paso05-seguimiento.svg" alt="" width="28" height="28">
+            </div>
+            <span class="eyebrow" style="margin-bottom: 8px;">PASO 05</span>
+            <h4 class="h4" style="margin-bottom: 8px;">Seguimiento</h4>
+            <p class="body-s" style="color: var(--gris-acero);">
+              Verificamos que el servicio prestado haya sido 100% efectivo para el cliente.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05 · NOSOTROS (Collage) ==================== -->
+  <section class="section-py" style="background-color: var(--blanco-calido);">
+    <div class="container">
+      <div class="home-nosotros-grid">
+        <!-- Collage Left -->
+        <div class="collage-wrapper">
+          <img src="assets/img/arco.png" alt="" class="collage-arc">
+          <img src="assets/img/foto-buenaventura-gruas.jpg" alt="Monumento a las ballenas en Buenaventura" class="collage-main-img">
+          <img src="assets/img/foto-letrero-buenaventura.jpg" alt="Letrero Buenaventura" class="collage-inset-img">
+          
+          <div class="collage-badge">
+            <div class="icon-circle" style="width: 36px; height: 36px;">
+              <img src="assets/icons/ubicacion-pin-18ed6.svg" alt="" width="18" height="18">
+            </div>
+            <div>
+              <p style="font-weight: 700; font-size: 0.9375rem; color: var(--navy-profundo); line-height: 1.2;">Buenaventura</p>
+              <p style="font-size: 0.75rem; color: var(--gris-acero);">Valle del Cauca, Colombia</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Right -->
+        <div>
+          <span class="eyebrow">04 · NOSOTROS</span>
+          <h2 class="h2" style="margin: 12px 0 24px;">
+            Una empresa de Buenaventura con vocación marítima y <span class="highlight-blue">proyección internacional</span>
+          </h2>
+          <p class="body-l" style="color: rgba(22, 53, 81, 0.85); margin-bottom: 16px;">
+            Pacific Waters O.P S.A.S. nace en Buenaventura a partir de una visión enfocada en las oportunidades del sector marítimo y portuario del Pacífico colombiano.
+          </p>
+          <p class="body-m" style="color: var(--gris-acero); margin-bottom: 24px;">
+            Nuestra principal apuesta es el suministro y la comercialización de agua cruda y potable a motonaves u otros clientes y demás servicios portuarios, marítimos y logísticos.
+          </p>
+
+          <!-- Quote with Amber Bar -->
+          <div style="border-left: 3px solid var(--ambar-boya); padding-left: 20px; margin-bottom: 32px;">
+            <p class="h5" style="font-style: italic; color: var(--navy-profundo);">
+              “Conocer las necesidades del cliente, ofrecer soluciones integrales y cumplir los compromisos adquiridos.”
+            </p>
+          </div>
+
+          <a href="nosotros.html" class="btn btn-secondary">
+            Conocer la empresa
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06 · VALORES ==================== -->
+  <section class="section-py" style="background-color: #FFFFFF;">
+    <div class="container">
+      <div style="display: flex; flex-direction: column; md:flex-row; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 56px;">
+        <div>
+          <span class="eyebrow">05 · VALORES</span>
+          <h2 class="h2" style="margin-top: 12px;">
+            Lo que nos guía <span class="highlight-blue">en cada servicio</span>
+          </h2>
+        </div>
+        <a href="nosotros.html#valores" class="btn btn-secondary">
+          Ver todos los valores
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="grid-4">
+        <!-- Valor 1 -->
+        <div class="card-value">
+          <div class="icon-circle" style="width: 44px; height: 44px; margin-bottom: 16px;">
+            <img src="assets/icons/check-circulo-957b5.svg" alt="" width="22" height="22">
+          </div>
+          <h5 class="h5" style="margin-bottom: 8px;">Cumplimiento</h5>
+          <p class="body-s" style="color: var(--gris-acero);">Nuestra palabra tiene valor</p>
+        </div>
+
+        <!-- Valor 2 -->
+        <div class="card-value">
+          <div class="icon-circle" style="width: 44px; height: 44px; margin-bottom: 16px;">
+            <img src="assets/icons/valor-calidad-bfd20.svg" alt="" width="22" height="22">
+          </div>
+          <h5 class="h5" style="margin-bottom: 8px;">Calidad</h5>
+          <p class="body-s" style="color: var(--gris-acero);">El respaldo de cada servicio</p>
+        </div>
+
+        <!-- Valor 3 -->
+        <div class="card-value">
+          <div class="icon-circle" style="width: 44px; height: 44px; margin-bottom: 16px;">
+            <img src="assets/icons/valor-seguridad-63c19.svg" alt="" width="22" height="22">
+          </div>
+          <h5 class="h5" style="margin-bottom: 8px;">Seguridad</h5>
+          <p class="body-s" style="color: var(--gris-acero);">Una condición de nuestro trabajo</p>
+        </div>
+
+        <!-- Valor 4 -->
+        <div class="card-value">
+          <div class="icon-circle" style="width: 44px; height: 44px; margin-bottom: 16px;">
+            <img src="assets/icons/valor-identidad-6280f.svg" alt="" width="22" height="22">
+          </div>
+          <h5 class="h5" style="margin-bottom: 8px;">Identidad regional</h5>
+          <p class="body-s" style="color: var(--gris-acero);">Nuestro origen es parte de nuestro futuro</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LLAMADO FINAL (CTA Band) ==================== -->
+  <section class="cta-band">
+    <img src="assets/img/llamado-final-bg.jpg" alt="" class="cta-bg">
+    <div class="container" style="text-align: center; max-width: 860px;">
+      <span class="eyebrow amber">HABLEMOS DE SU OPERACIÓN</span>
+      <h2 class="h2" style="color: #FFFFFF; margin: 16px 0 20px;">
+        ¿Necesita agua o servicios portuarios en Buenaventura?
+      </h2>
+      <p class="body-l" style="color: rgba(255, 255, 255, 0.88); margin-bottom: 36px;">
+        Cuéntenos qué necesita y le preparamos una cotización.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+        <a href="contacto.html" class="btn btn-primary">
+          Solicitar cotización
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <!-- Decorative background isotipo -->
+    <img src="assets/decor/isotipo-decorativo-footer-9cb09.svg" alt="" class="footer-decor-isotipo">
+
+    <div class="container footer-content">
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Desc -->
+        <div>
+          <a href="index.html" style="display: block; margin-bottom: 24px;">
+            <img src="assets/logos/logo-vertical-blanco-4a762.svg" alt="Pacific Waters" width="84" height="120">
+          </a>
+          <p class="body-s" style="color: rgba(255, 255, 255, 0.72); max-width: 320px; margin-bottom: 24px;">
+            Operador portuario en Buenaventura. Comercialización de agua a motonaves u otros clientes.
+          </p>
+          <p style="color: rgba(255,255,255,0.85); font-size: 0.875rem; display: flex; align-items: center; gap: 10px;">
+            <img src="assets/icons/ubicacion-footer-92d65.svg" alt="" width="16" height="16">
+            Buenaventura, Valle del Cauca · Colombia
+          </p>
+        </div>
+
+        <!-- Col 2: Servicios -->
+        <div>
+          <p class="footer-col-title">SERVICIOS</p>
+          <ul class="footer-links">
+            <li><a href="servicio-agua.html">Suministro y comercialización de agua</a></li>
+            <li><a href="servicio-abastecimiento.html">Abastecimiento marítimo</a></li>
+            <li><a href="servicio-operaciones.html">Operaciones portuarias</a></li>
+            <li><a href="servicio-maritimos.html">Servicios marítimos</a></li>
+            <li><a href="servicio-ambiental.html">Gestión ambiental</a></li>
+            <li><a href="servicio-tecnicos.html">Servicios técnicos</a></li>
+            <li><a href="servicio-logistica.html">Logística portuaria</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Empresa -->
+        <div>
+          <p class="footer-col-title">EMPRESA</p>
+          <ul class="footer-links">
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="nosotros.html#mision-vision">Misión y visión</a></li>
+            <li><a href="nosotros.html#valores">Valores</a></li>
+            <li><a href="nosotros.html#certificaciones">Certificaciones</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contacto -->
+        <div>
+          <p class="footer-col-title">CONTACTO</p>
+          <ul class="footer-links" style="margin-bottom: 24px;">
+            <li style="color: rgba(255,255,255,0.72); font-size: 0.9375rem;">Teléfono: por confirmar</li>
+            <li style="color: rgba(255,255,255,0.72); font-size: 0.9375rem;">WhatsApp: por confirmar</li>
+            <li style="color: rgba(255,255,255,0.72); font-size: 0.9375rem;">Correo: por confirmar</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary" style="padding: 12px 20px; font-size: 0.875rem;">
+            Solicitar cotización
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>© 2026 PACIFIC WATERS O.P S.A.S. · NIT 901932430 · Registro de Operador Portuario N.º 2025082218393701</p>
+        <a href="contacto.html" style="color: rgba(255,255,255,0.6); text-decoration: underline;">Política de tratamiento de datos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Escribir por WhatsApp">
+    <img src="assets/icons/whatsapp-flotante-38afb.svg" alt="WhatsApp" width="30" height="30">
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
