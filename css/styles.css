@@ -27,7 +27,7 @@
   --brand-gradient: linear-gradient(130deg, #0C2136 14.3%, #163551 55%, #2A6F97 85.7%);
   --footer-gradient: linear-gradient(153.9deg, #0C2136 14.3%, #163551 85.7%);
   --light-gradient: linear-gradient(180deg, #E6EFF5 0%, #FAF6F5 100%);
-  --hero-overlay: linear-gradient(180deg, rgba(12,33,54,0.45) 0%, rgba(12,33,54,0.1) 35%, rgba(12,33,54,0.6) 100%), linear-gradient(90deg, rgba(12,33,54,0.94) 0%, rgba(22,53,81,0.72) 50%, rgba(22,53,81,0.2) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(12, 33, 54, 0.88) 0%, rgba(22, 53, 81, 0.74) 36%, rgba(22, 53, 81, 0.25) 50%, rgba(22, 53, 81, 0) 58%);
   --banner-overlay: linear-gradient(90deg, rgba(12,33,54,0.95) 0%, rgba(22,53,81,0.82) 55%, rgba(42,111,151,0.45) 100%);
   --cta-overlay: linear-gradient(90deg, rgba(12,33,54,0.92) 0%, rgba(22,53,81,0.82) 55%, rgba(42,111,151,0.6) 100%);
   --stat-overlay: linear-gradient(180deg, rgba(12,33,54,0.25) 0%, rgba(12,33,54,0.55) 45%, rgba(12,33,54,0.95) 100%);
@@ -540,8 +540,10 @@ a {
 }
 
 .hero-slide::after {
-  content: none;
-  background: none;
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
 }
 
 .hero-content {
@@ -552,17 +554,17 @@ a {
 }
 
 .hero-content .h1 {
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75), 0 6px 24px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 12px rgba(12, 33, 54, 0.45);
 }
 
 .hero-content .h1 .highlight-ocean {
-  color: #8CC5E3;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 6px 24px rgba(0, 0, 0, 0.75);
+  color: #7EC0E4;
+  text-shadow: 0 2px 12px rgba(12, 33, 54, 0.55);
 }
 
 .hero-content p,
 .hero-content #heroCaption {
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 4px 16px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 1px 8px rgba(12, 33, 54, 0.45);
 }
 
 .glass-pill {
@@ -571,8 +573,8 @@ a {
   gap: 10px;
   padding: 8px 18px;
   border-radius: 100px;
-  background: rgba(0, 0, 0, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   backdrop-filter: blur(10px);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -580,25 +582,22 @@ a {
   text-transform: uppercase;
   color: var(--blanco);
   margin-bottom: 24px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
 .hero-section .btn-outline-light {
-  background-color: rgba(0, 0, 0, 0.34);
+  background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
 .hero-glass-card {
-  background: rgba(0, 0, 0, 0.36);
+  background: rgba(12, 33, 54, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.34);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
   border-radius: 20px;
   padding: 28px;
   color: var(--blanco);
   max-width: 380px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 16px 36px rgba(12, 33, 54, 0.28);
 }
 
 /* Wave Dividers */
