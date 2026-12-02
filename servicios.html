@@ -3,10 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Servicios — Pacific Waters O.P S.A.S.</title>
-  <meta name="description" content="Soluciones para el buque, la carga y el puerto, con el respaldo de un operador portuario registrado en Buenaventura.">
+  <title>Servicios y Portafolio Hídrico — Pacific Waters O.P. S.A.S.</title>
+  <meta name="description" content="Portafolio de soluciones integrales relacionadas con el agua cruda y potable: suministro a motonaves, agua potable, agua cruda, tratamiento, envasado, infraestructura, exportación y gestión sostenible.">
   <link rel="icon" type="image/svg+xml" href="assets/logos/isotipo-blanco-c1143.svg">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .infra-subcard {
+      background: #FFFFFF;
+      border: 1px solid var(--gris-niebla);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .transversal-photo-card {
+      margin-top: 32px;
+      background: #FFFFFF;
+      border: 1px solid var(--gris-niebla);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 992px) {
+      .transversal-photo-card {
+        grid-template-columns: 42% 58%;
+      }
+      .desktop-cta { display: flex !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -14,7 +42,7 @@
   <header class="site-header header-light">
     <div class="container header-inner">
       <a href="index.html" class="header-logo" aria-label="Pacific Waters Inicio">
-        <img src="assets/logos/logo-vertical-navy-88ded.svg" alt="Pacific Waters OP Logo" width="60" height="86">
+        <img src="assets/logos/logo-vertical-navy-88ded.svg" alt="Pacific Waters Logo" width="60" height="86">
       </a>
 
       <!-- Desktop Navigation -->
@@ -26,39 +54,32 @@
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div class="dropdown-menu">
-            <a href="servicio-agua.html" class="dropdown-item">01 · Suministro de agua</a>
-            <a href="servicio-abastecimiento.html" class="dropdown-item">02 · Abastecimiento marítimo</a>
-            <a href="servicio-operaciones.html" class="dropdown-item">03 · Operaciones portuarias</a>
-            <a href="servicio-maritimos.html" class="dropdown-item">04 · Servicios marítimos</a>
-            <a href="servicio-ambiental.html" class="dropdown-item">05 · Gestión ambiental</a>
-            <a href="servicio-tecnicos.html" class="dropdown-item">06 · Servicios técnicos</a>
-            <a href="servicio-logistica.html" class="dropdown-item">07 · Logística portuaria</a>
+            <a href="servicio-agua.html" class="dropdown-item">01 · Suministro a motonaves</a>
+            <a href="servicio-agua-potable.html" class="dropdown-item">02 · Agua potable</a>
+            <a href="servicio-agua-cruda.html" class="dropdown-item">03 · Agua cruda</a>
+            <a href="servicio-tratamiento.html" class="dropdown-item">04 · Tratamiento y transformación</a>
+            <a href="servicio-envasado.html" class="dropdown-item">05 · Envasado y comercialización</a>
+            <a href="servicio-infraestructura.html" class="dropdown-item">06 · Infraestructura y logística</a>
+            <a href="servicio-exportacion.html" class="dropdown-item">07 · Exportación</a>
+            <a href="servicio-gestion-hidrica.html" class="dropdown-item">08 · Gestión sostenible del agua</a>
           </div>
         </div>
         <a href="nosotros.html" class="nav-link">Nosotros</a>
-        <a href="nosotros.html#certificaciones" class="nav-link">Certificaciones</a>
+        <a href="nosotros.html#certificaciones" class="nav-link">Respaldo</a>
         <a href="contacto.html" class="nav-link">Contáctanos</a>
       </nav>
 
-      <!-- Desktop Header CTA -->
       <div style="display: none; align-items: center; gap: 20px;" class="desktop-cta">
         <a href="contacto.html" class="btn btn-primary" style="padding: 12px 24px; font-size: 0.9375rem;">
           Solicitar cotización
         </a>
       </div>
 
-      <!-- Mobile Hamburger Button -->
       <button id="mobileToggle" class="mobile-toggle" aria-label="Abrir menú">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </header>
-
-  <style>
-    @media (min-width: 992px) {
-      .desktop-cta { display: flex !important; }
-    }
-  </style>
 
   <!-- ==================== MOBILE MENU OVERLAY ==================== -->
   <div id="mobileNav" class="mobile-nav-overlay">
@@ -74,7 +95,7 @@
         <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link"><span>Inicio</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
         <li class="mobile-nav-item"><a href="servicios.html" class="mobile-nav-link active"><span>Servicios</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ambar-boya)" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
         <li class="mobile-nav-item"><a href="nosotros.html" class="mobile-nav-link"><span>Nosotros</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
-        <li class="mobile-nav-item"><a href="nosotros.html#certificaciones" class="mobile-nav-link"><span>Certificaciones</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li class="mobile-nav-item"><a href="nosotros.html#certificaciones" class="mobile-nav-link"><span>Respaldo</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
         <li class="mobile-nav-item"><a href="contacto.html" class="mobile-nav-link"><span>Contáctanos</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
       </ul>
     </div>
@@ -93,16 +114,16 @@
 
   <!-- ==================== BANNER ==================== -->
   <section class="page-banner">
-    <img src="assets/img/cifra-3.jpg" alt="Zona portuaria Buenaventura" class="banner-bg">
+    <img src="assets/img/hero-agua-1.jpg" alt="Soluciones integrales del recurso hídrico" class="banner-bg">
     <div class="container">
       <div class="breadcrumb">
         <a href="index.html">Inicio</a>
         <span>/</span>
         <span>Servicios</span>
       </div>
-      <h1 class="h1" style="color: #FFFFFF; margin-bottom: 16px;">Servicios</h1>
-      <p class="body-l" style="color: rgba(255, 255, 255, 0.88); max-width: 640px;">
-        Soluciones para el buque, la carga y el puerto, con el respaldo de un operador portuario registrado.
+      <h1 class="h1" style="color: #FFFFFF; margin-bottom: 16px;">Portafolio de soluciones en agua</h1>
+      <p class="body-l" style="color: rgba(255, 255, 255, 0.9); max-width: 680px;">
+        Soluciones integrales relacionadas con el agua cruda y potable: desde el abastecimiento a motonaves e industrias hasta su tratamiento, envasado, infraestructura, exportación y gestión sostenible.
       </p>
     </div>
 
@@ -113,18 +134,18 @@
     </div>
   </section>
 
-  <!-- ==================== 01 · SERVICIO DESTACADO (AGUA) ==================== -->
-  <section style="background-color: var(--blanco-calido); padding: clamp(32px, 4vw, 56px) 0 clamp(64px, 8vw, 112px);">
+  <!-- ==================== 01 · ACTIVIDAD PRINCIPAL (MOTONAVES) ==================== -->
+  <section style="background-color: var(--blanco-calido); padding: clamp(36px, 4.5vw, 64px) 0 clamp(64px, 8vw, 112px);">
     <div class="container">
       <div class="servicios-feature-grid">
         <!-- Text & Checklist Left -->
         <div>
-          <span class="eyebrow">01 · SERVICIO PRINCIPAL</span>
+          <span class="eyebrow">01 · ACTIVIDAD PRINCIPAL</span>
           <h2 class="h2" style="margin: 12px 0 20px;">
-            Suministro y <span class="highlight-blue">comercialización de agua</span>
+            Suministro de agua potable <span class="highlight-blue">a motonaves</span>
           </h2>
           <p class="body-l" style="color: var(--gris-acero); margin-bottom: 32px;">
-            Suministramos agua cruda y potable a embarcaciones, operaciones portuarias y clientes comerciales e industriales, en sus diferentes presentaciones y bajo modalidades no domiciliarias.
+            Abastecimiento de agua potable a embarcaciones nacionales e internacionales en Buenaventura mediante redes, carrotanques y otros sistemas autorizados, coordinado con la programación operativa de cada arribo.
           </p>
 
           <!-- Checklist -->
@@ -134,7 +155,7 @@
                 <img src="assets/icons/check-azul-fc247.svg" alt="" width="14" height="14">
               </div>
               <p class="body-m" style="color: var(--navy-profundo); font-weight: 500;">
-                Agua potable para motonaves, por carrotanque o red de acueducto
+                Atención mediante redes habilitadas, carrotanques y sistemas autorizados
               </p>
             </div>
             <div style="display: flex; align-items: flex-start; gap: 14px;">
@@ -142,7 +163,7 @@
                 <img src="assets/icons/check-azul-fc247.svg" alt="" width="14" height="14">
               </div>
               <p class="body-m" style="color: var(--navy-profundo); font-weight: 500;">
-                Agua cruda y potable para clientes comerciales e industriales
+                Protocolos de manejo seguro para prevenir contaminación durante el trasiego
               </p>
             </div>
             <div style="display: flex; align-items: flex-start; gap: 14px;">
@@ -150,18 +171,18 @@
                 <img src="assets/icons/check-azul-fc247.svg" alt="" width="14" height="14">
               </div>
               <p class="body-m" style="color: var(--navy-profundo); font-weight: 500;">
-                Almacenamiento, transporte, embotellado y envasado
+                Sincronización con tiempos de atraque y soporte documental de volumen entregado
               </p>
             </div>
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-            <a href="contacto.html" class="btn btn-primary">
+            <a href="contacto.html?servicio=Suministro%20de%20agua%20a%20motonaves" class="btn btn-primary">
               Solicitar cotización
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a href="servicio-agua.html" class="btn btn-secondary">
-              Ver servicio
+              Ver detalle del servicio
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -170,26 +191,26 @@
         <!-- Photos Right with Inset -->
         <div class="servicios-feature-photos">
           <div style="width: 88%; height: 440px; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-photo);">
-            <img src="assets/img/servicios-foto-agua.jpg" alt="Agua cristalina" style="width: 100%; height: 100%; object-fit: cover;">
+            <img src="assets/img/servicios-foto-agua.jpg" alt="Superficie de agua limpia" style="width: 100%; height: 100%; object-fit: cover;">
           </div>
           <div style="position: absolute; bottom: 0; left: 0; width: 260px; height: 180px; border-radius: 16px; border: 8px solid var(--blanco-calido); overflow: hidden; box-shadow: 0 16px 32px rgba(22,53,81,0.2);">
-            <img src="assets/img/foto-abastecimiento-motonave.jpg" alt="Carrotanque de abastecimiento de agua en muelle" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%;">
+            <img src="assets/img/foto-abastecimiento-motonave.jpg" alt="Carrotanque abasteciendo agua potable a motonave" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%;">
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 02 · MÁS SERVICIOS (6 Photo Cards) ==================== -->
+  <!-- ==================== 02 · LÍNEAS DEL PORTAFOLIO HÍDRICO (02 - 08) ==================== -->
   <section class="section-py" style="background-color: #FFFFFF;">
     <div class="container">
       <div style="margin-bottom: 56px;">
-        <span class="eyebrow">02 · MÁS SERVICIOS</span>
-        <h2 class="h2" style="max-width: 720px; margin-top: 12px; margin-bottom: 16px;">
-          Seis líneas para <span class="highlight-blue">completar su operación</span>
+        <span class="eyebrow">02 · SOLUCIONES RELACIONADAS CON EL AGUA</span>
+        <h2 class="h2" style="max-width: 760px; margin-top: 12px; margin-bottom: 16px;">
+          Cobertura integral en la <span class="highlight-blue">cadena de valor del agua</span>
         </h2>
-        <p class="body-l" style="color: var(--gris-acero);">
-          Cada servicio se presta bajo nuestro registro de operador portuario.
+        <p class="body-l" style="color: var(--gris-acero); max-width: 740px;">
+          Complementamos nuestra actividad principal con líneas especializadas de abastecimiento, transformación, envasado, equipamiento hidráulico, comercio exterior y sostenibilidad.
         </p>
       </div>
 
@@ -197,34 +218,34 @@
         <!-- Service 02 -->
         <div class="card-service-photo">
           <div class="photo-wrapper">
-            <img src="assets/img/servicio02.jpg" alt="Abastecimiento marítimo">
+            <img src="assets/img/servicio-agua-potable.jpg" alt="Comercialización de agua potable">
           </div>
           <div style="padding: 28px; display: flex; flex-direction: column; flex-grow: 1;">
-            <span class="eyebrow" style="margin-bottom: 8px;">02 · ABASTECIMIENTO</span>
-            <h4 class="h4" style="margin-bottom: 12px;">Abastecimiento marítimo y combustibles</h4>
+            <span class="eyebrow" style="margin-bottom: 8px;">02 · AGUA POTABLE</span>
+            <h4 class="h4" style="margin-bottom: 12px;">Comercialización de agua potable</h4>
             <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
-              Suministro de combustibles a buques, plataformas y artefactos navales, aprovisionamiento de embarcaciones, víveres, provisiones y elementos de consumo.
+              Suministro a industrias, empresas, comercios, proyectos de construcción e instituciones bajo modalidades adaptadas a cada operación.
             </p>
-            <a href="servicio-abastecimiento.html" class="btn-link">
-              Ver servicio
+            <a href="servicio-agua-potable.html" class="btn-link">
+              Ver solución
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         </div>
 
         <!-- Service 03 -->
-        <div class="card-service-photo" id="operaciones">
+        <div class="card-service-photo">
           <div class="photo-wrapper">
-            <img src="assets/img/servicio03.jpg" alt="Operaciones portuarias">
+            <img src="assets/img/servicio-agua-cruda.jpg" alt="Comercialización de agua cruda">
           </div>
           <div style="padding: 28px; display: flex; flex-direction: column; flex-grow: 1;">
-            <span class="eyebrow" style="margin-bottom: 8px;">03 · OPERACIONES</span>
-            <h4 class="h4" style="margin-bottom: 12px;">Operaciones portuarias y manejo de carga</h4>
+            <span class="eyebrow" style="margin-bottom: 8px;">03 · AGUA CRUDA</span>
+            <h4 class="h4" style="margin-bottom: 12px;">Comercialización de agua cruda</h4>
             <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
-              Cargue y descargue, estiba y desestiba, manipulación de contenedores, graneles, almacenamiento, inspección, embalaje, pesaje y demás operaciones de carga.
+              Abastecimiento claramente diferenciado para procesos industriales, proyectos de construcción y otros usos técnicos autorizados.
             </p>
-            <a href="servicio-operaciones.html" class="btn-link">
-              Ver servicio
+            <a href="servicio-agua-cruda.html" class="btn-link">
+              Ver solución
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -233,16 +254,16 @@
         <!-- Service 04 -->
         <div class="card-service-photo">
           <div class="photo-wrapper">
-            <img src="assets/img/servicio04.jpg" alt="Servicios marítimos">
+            <img src="assets/img/servicio-tratamiento.jpg" alt="Tratamiento y transformación del agua">
           </div>
           <div style="padding: 28px; display: flex; flex-direction: column; flex-grow: 1;">
-            <span class="eyebrow" style="margin-bottom: 8px;">04 · APOYO MARÍTIMO</span>
-            <h4 class="h4" style="margin-bottom: 12px;">Servicios marítimos y apoyo a embarcaciones</h4>
+            <span class="eyebrow" style="margin-bottom: 8px;">04 · TRATAMIENTO</span>
+            <h4 class="h4" style="margin-bottom: 12px;">Tratamiento y transformación</h4>
             <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
-              Remolque, practicaje, dragado, amarre y desamarre, servicios de lancha, traslado de personal y materiales de apoyo, y asistencia operativa marítima.
+              Potabilización, purificación, filtración, desalinización, acondicionamiento y soluciones e insumos asociados al tratamiento del agua.
             </p>
-            <a href="servicio-maritimos.html" class="btn-link">
-              Ver servicio
+            <a href="servicio-tratamiento.html" class="btn-link">
+              Ver solución
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -251,16 +272,16 @@
         <!-- Service 05 -->
         <div class="card-service-photo">
           <div class="photo-wrapper">
-            <img src="assets/img/servicio05.jpg" alt="Gestión ambiental">
+            <img src="assets/img/servicio-envasado.jpg" alt="Envasado y comercialización de agua">
           </div>
           <div style="padding: 28px; display: flex; flex-direction: column; flex-grow: 1;">
-            <span class="eyebrow" style="margin-bottom: 8px;">05 · AMBIENTAL</span>
-            <h4 class="h4" style="margin-bottom: 12px;">Gestión ambiental y residuos marítimos</h4>
+            <span class="eyebrow" style="margin-bottom: 8px;">05 · ENVASADO</span>
+            <h4 class="h4" style="margin-bottom: 12px;">Envasado y comercialización</h4>
             <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
-              Recepción, tratamiento y disposición final de residuos de embarcaciones, manejo de aguas de lastre, vertimientos, basuras, fumigación y descontaminación.
+              Embotellamiento y distribución de agua para consumo humano en distintas presentaciones, con opciones para marcas propias o de terceros.
             </p>
-            <a href="servicio-ambiental.html" class="btn-link">
-              Ver servicio
+            <a href="servicio-envasado.html" class="btn-link">
+              Ver solución
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -269,16 +290,16 @@
         <!-- Service 06 -->
         <div class="card-service-photo">
           <div class="photo-wrapper">
-            <img src="assets/img/servicio06.jpg" alt="Servicios técnicos">
+            <img src="assets/img/servicio-infraestructura.jpg" alt="Infraestructura y logística hídrica">
           </div>
           <div style="padding: 28px; display: flex; flex-direction: column; flex-grow: 1;">
-            <span class="eyebrow" style="margin-bottom: 8px;">06 · TÉCNICOS</span>
-            <h4 class="h4" style="margin-bottom: 12px;">Mantenimiento, seguridad y servicios técnicos</h4>
+            <span class="eyebrow" style="margin-bottom: 8px;">06 · INFRAESTRUCTURA</span>
+            <h4 class="h4" style="margin-bottom: 12px;">Infraestructura y logística hídrica</h4>
             <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
-              Reparación de contenedores, reparaciones menores, seguridad industrial, atención de emergencias, averías, inspecciones técnicas y toma de muestras.
+              Almacenamiento, bombeo, transporte y distribución; redes de conducción, tuberías, válvulas, contadores y sistemas de acueducto.
             </p>
-            <a href="servicio-tecnicos.html" class="btn-link">
-              Ver servicio
+            <a href="servicio-infraestructura.html" class="btn-link">
+              Ver solución
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -287,16 +308,36 @@
         <!-- Service 07 -->
         <div class="card-service-photo">
           <div class="photo-wrapper">
-            <img src="assets/img/servicio07.jpg" alt="Logística portuaria">
+            <img src="assets/img/servicio-exportacion.jpg" alt="Exportación de agua">
           </div>
           <div style="padding: 28px; display: flex; flex-direction: column; flex-grow: 1;">
-            <span class="eyebrow" style="margin-bottom: 8px;">07 · LOGÍSTICA</span>
-            <h4 class="h4" style="margin-bottom: 12px;">Logística portuaria y alquiler de equipos</h4>
+            <span class="eyebrow" style="margin-bottom: 8px;">07 · COMERCIO EXTERIOR</span>
+            <h4 class="h4" style="margin-bottom: 12px;">Exportación</h4>
             <p class="body-s" style="color: var(--gris-acero); margin-bottom: 24px; flex-grow: 1;">
-              Alquiler de maquinaria y equipos, suministro de aparejos, manejo y reubicación de mercancías, porteo terrestre, clasificación, marcación y rotulación de carga.
+              Comercialización internacional de agua envasada o a granel desde el Pacífico colombiano hacia mercados internacionales.
             </p>
-            <a href="servicio-logistica.html" class="btn-link">
-              Ver servicio
+            <a href="servicio-exportacion.html" class="btn-link">
+              Ver solución
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 08: Línea transversal -->
+      <div class="transversal-photo-card">
+        <div style="min-height: 240px; position: relative; overflow: hidden;">
+          <img src="assets/img/servicio-sostenibilidad.jpg" alt="Gestión sostenible del recurso hídrico" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+        <div style="padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; justify-content: center;">
+          <span class="eyebrow" style="margin-bottom: 8px;">08 · LÍNEA COMPLEMENTARIA Y TRANSVERSAL</span>
+          <h3 class="h3" style="margin-bottom: 12px;">Gestión sostenible del recurso hídrico</h3>
+          <p class="body-m" style="color: var(--gris-acero); margin-bottom: 24px;">
+            Proyectos de aprovechamiento, recuperación, reutilización, eficiencia hídrica y consultoría orientados al uso responsable del agua y a la protección de los recursos naturales.
+          </p>
+          <div>
+            <a href="servicio-gestion-hidrica.html" class="btn-link">
+              Explorar gestión sostenible
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -305,63 +346,99 @@
     </div>
   </section>
 
-  <!-- ==================== 03 · POR QUÉ UN OPERADOR PORTUARIO ==================== -->
+  <!-- ==================== 03 · INFRAESTRUCTURA HÍDRICA: TUBERÍAS, REDES Y COMPONENTES ==================== -->
   <section class="section-py" style="background: var(--light-gradient);">
     <div class="container">
-      <div style="text-align: center; margin-bottom: 56px;">
-        <span class="eyebrow">03 · POR QUÉ UN OPERADOR PORTUARIO</span>
-        <h2 class="h2" style="max-width: 720px; margin: 12px auto 0;">
-          <span style="color: var(--navy-profundo);">Un solo responsable</span> <span class="highlight-blue">para toda su operación</span>
+      <div style="max-width: 780px; margin-bottom: 48px;">
+        <span class="eyebrow">03 · INFRAESTRUCTURA Y COMPONENTES</span>
+        <h2 class="h2" style="margin: 12px 0 16px;">
+          Redes, válvulas, medición y <span class="highlight-blue">sistemas de acueducto</span>
         </h2>
+        <p class="body-l" style="color: var(--gris-acero);">
+          Integramos soluciones y componentes para infraestructura hidráulica y procesos de tratamiento, estructurando el alcance técnico y comercial de acuerdo con los requerimientos de cada proyecto.
+        </p>
       </div>
 
-      <div class="grid-3" style="gap: 32px;">
-        <!-- Card 1 -->
-        <div style="background: #FFFFFF; border: 1px solid var(--gris-niebla); border-radius: 16px; padding: 32px; box-shadow: var(--shadow-card);">
-          <div class="icon-circle" style="width: 56px; height: 56px; margin-bottom: 20px;">
-            <img src="assets/icons/escudo-azul-eb412.svg" alt="" width="28" height="28">
+      <div class="grid-3" style="gap: 24px;">
+        <div class="infra-subcard">
+          <div class="icon-circle" style="width: 48px; height: 48px;">
+            <img src="assets/icons/icono-infraestructura.svg" alt="" width="24" height="24">
           </div>
-          <h4 class="h4" style="margin-bottom: 12px;">Operación con registro</h4>
-          <p class="body-m" style="color: var(--gris-acero);">
-            El Registro de Operador Portuario respalda nuestra actividad en la zona portuaria de Buenaventura.
+          <h4 class="h4">Redes y conducción</h4>
+          <p class="body-s" style="color: var(--gris-acero);">
+            Soluciones en tuberías, redes, conexiones y sistemas de conducción para transportar y distribuir agua de manera eficiente.
           </p>
         </div>
 
-        <!-- Card 2 -->
-        <div style="background: #FFFFFF; border: 1px solid var(--gris-niebla); border-radius: 16px; padding: 32px; box-shadow: var(--shadow-card);">
-          <div class="icon-circle" style="width: 56px; height: 56px; margin-bottom: 20px;">
-            <img src="assets/icons/ancla-azul-a1ce9.svg" alt="" width="28" height="28">
+        <div class="infra-subcard">
+          <div class="icon-circle" style="width: 48px; height: 48px;">
+            <img src="assets/icons/icono-valvula.svg" alt="" width="24" height="24">
           </div>
-          <h4 class="h4" style="margin-bottom: 12px;">Un solo interlocutor</h4>
-          <p class="body-m" style="color: var(--gris-acero);">
-            Coordinamos, prestamos y facturamos. Usted trata con un solo operador.
+          <h4 class="h4">Válvulas y control</h4>
+          <p class="body-s" style="color: var(--gris-acero);">
+            Suministro de válvulas y componentes para regular o controlar el flujo en redes y sistemas hidráulicos, según requerimiento del proyecto.
           </p>
         </div>
 
-        <!-- Card 3 -->
-        <div style="background: #FFFFFF; border: 1px solid var(--gris-niebla); border-radius: 16px; padding: 32px; box-shadow: var(--shadow-card);">
-          <div class="icon-circle" style="width: 56px; height: 56px; margin-bottom: 20px;">
-            <img src="assets/icons/salvavidas-cbe32.svg" alt="" width="28" height="28">
+        <div class="infra-subcard">
+          <div class="icon-circle" style="width: 48px; height: 48px;">
+            <img src="assets/icons/icono-medidor.svg" alt="" width="24" height="24">
           </div>
-          <h4 class="h4" style="margin-bottom: 12px;">Atención integral</h4>
-          <p class="body-m" style="color: var(--gris-acero);">
-            Agua, carga, apoyo marítimo y servicios técnicos en un mismo lugar.
+          <h4 class="h4">Medición de caudal</h4>
+          <p class="body-s" style="color: var(--gris-acero);">
+            Contadores y medidores de agua orientados al seguimiento y control operativo del consumo o caudal en puntos de entrega y redes.
           </p>
         </div>
+
+        <div class="infra-subcard">
+          <div class="icon-circle" style="width: 48px; height: 48px;">
+            <img src="assets/icons/icono-tratamiento.svg" alt="" width="24" height="24">
+          </div>
+          <h4 class="h4">Insumos de tratamiento</h4>
+          <p class="body-s" style="color: var(--gris-acero);">
+            Soluciones e insumos asociados al tratamiento del agua, de acuerdo con las necesidades de cada operación y definición de fichas técnicas.
+          </p>
+        </div>
+
+        <div class="infra-subcard">
+          <div class="icon-circle" style="width: 48px; height: 48px;">
+            <img src="assets/icons/icono-bombeo.svg" alt="" width="24" height="24">
+          </div>
+          <h4 class="h4">Almacenamiento y bombeo</h4>
+          <p class="body-s" style="color: var(--gris-acero);">
+            Acompañamiento en soluciones de almacenamiento, estaciones de bombeo, transporte y distribución según la escala operativa.
+          </p>
+        </div>
+
+        <div class="infra-subcard">
+          <div class="icon-circle" style="width: 48px; height: 48px;">
+            <img src="assets/icons/icono-sector-institucional.svg" alt="" width="24" height="24">
+          </div>
+          <h4 class="h4">Sistemas de acueducto</h4>
+          <p class="body-s" style="color: var(--gris-acero);">
+            Estructuración de proyectos de infraestructura hídrica y acueductos, precisando en cada propuesta si se ejecuta directamente o con aliados.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px; background: #FFFFFF; border-left: 4px solid var(--ambar-boya); border-radius: 12px; padding: 18px 24px; box-shadow: 0 4px 12px rgba(22,53,81,0.05);">
+        <p class="body-s" style="color: var(--navy-profundo); margin: 0;">
+          <strong>Claridad comercial y técnica:</strong> cada solicitud se evalúa individualmente para confirmar referencias, disponibilidad, fichas técnicas aplicables y modalidad de atención (prestación directa, suministro comercial o desarrollo articulado con aliados especializados).
+        </p>
       </div>
     </div>
   </section>
 
   <!-- ==================== LLAMADO FINAL ==================== -->
   <section class="cta-band">
-    <img src="assets/img/llamado-final-bg.jpg" alt="" class="cta-bg">
+    <img src="assets/img/hero-agua-2.jpg" alt="" class="cta-bg">
     <div class="container" style="text-align: center; max-width: 860px;">
-      <span class="eyebrow amber">HABLEMOS DE SU OPERACIÓN</span>
+      <span class="eyebrow amber">ATENCIÓN PERSONALIZADA</span>
       <h2 class="h2" style="color: #FFFFFF; margin: 16px 0 20px;">
-        ¿Necesita agua o servicios portuarios en Buenaventura?
+        ¿Necesita cotizar suministro de agua o infraestructura hídrica?
       </h2>
       <p class="body-l" style="color: rgba(255, 255, 255, 0.88); margin-bottom: 36px;">
-        Cuéntenos qué necesita y le preparamos una cotización.
+        Indíquenos el tipo de solución hídrica que requiere y nuestro equipo le orientará con rigor técnico y comercial.
       </p>
 
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
@@ -369,8 +446,8 @@
           Solicitar cotización
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
-          Escribir por WhatsApp
+        <a href="contacto.html#contacto-directo" data-whatsapp-link class="btn btn-outline-light">
+          Hablar con un asesor
         </a>
       </div>
     </div>
@@ -383,11 +460,14 @@
     <div class="container footer-content">
       <div class="footer-grid">
         <div>
-          <a href="index.html" style="display: block; margin-bottom: 24px;">
+          <a href="index.html" style="display: block; margin-bottom: 20px;">
             <img src="assets/logos/logo-vertical-blanco-4a762.svg" alt="Pacific Waters" width="84" height="120">
           </a>
-          <p class="body-s" style="color: rgba(255, 255, 255, 0.72); max-width: 320px; margin-bottom: 24px;">
-            Operador portuario en Buenaventura. Comercialización de agua a motonaves u otros clientes.
+          <p class="body-s" style="color: rgba(255, 255, 255, 0.78); max-width: 320px; margin-bottom: 12px;">
+            Soluciones integrales relacionadas con el agua cruda y potable: abastecimiento, tratamiento, almacenamiento, distribución y comercialización.
+          </p>
+          <p style="color: var(--ambar-boya); font-size: 0.8125rem; font-style: italic; margin-bottom: 20px;">
+            “El agua nos conecta con el mundo.”
           </p>
           <p style="color: rgba(255,255,255,0.85); font-size: 0.875rem; display: flex; align-items: center; gap: 10px;">
             <img src="assets/icons/ubicacion-footer-92d65.svg" alt="" width="16" height="16">
@@ -396,25 +476,27 @@
         </div>
 
         <div>
-          <p class="footer-col-title">SERVICIOS</p>
+          <p class="footer-col-title">PORTAFOLIO HÍDRICO</p>
           <ul class="footer-links">
-            <li><a href="servicio-agua.html">Suministro y comercialización de agua</a></li>
-            <li><a href="servicio-abastecimiento.html">Abastecimiento marítimo</a></li>
-            <li><a href="servicio-operaciones.html">Operaciones portuarias</a></li>
-            <li><a href="servicio-maritimos.html">Servicios marítimos</a></li>
-            <li><a href="servicio-ambiental.html">Gestión ambiental</a></li>
-            <li><a href="servicio-tecnicos.html">Servicios técnicos</a></li>
-            <li><a href="servicio-logistica.html">Logística portuaria</a></li>
+            <li><a href="servicio-agua.html">Suministro de agua a motonaves</a></li>
+            <li><a href="servicio-agua-potable.html">Comercialización de agua potable</a></li>
+            <li><a href="servicio-agua-cruda.html">Comercialización de agua cruda</a></li>
+            <li><a href="servicio-tratamiento.html">Tratamiento y transformación</a></li>
+            <li><a href="servicio-envasado.html">Envasado y comercialización</a></li>
+            <li><a href="servicio-infraestructura.html">Infraestructura y logística</a></li>
+            <li><a href="servicio-exportacion.html">Exportación</a></li>
+            <li><a href="servicio-gestion-hidrica.html">Gestión sostenible del recurso hídrico</a></li>
           </ul>
         </div>
 
         <div>
           <p class="footer-col-title">EMPRESA</p>
           <ul class="footer-links">
-            <li><a href="nosotros.html">Nosotros</a></li>
-            <li><a href="nosotros.html#mision-vision">Misión y visión</a></li>
-            <li><a href="nosotros.html#valores">Valores</a></li>
-            <li><a href="nosotros.html#certificaciones">Certificaciones</a></li>
+            <li><a href="nosotros.html">Quiénes somos</a></li>
+            <li><a href="nosotros.html#mision-vision">Misión y Visión 2031</a></li>
+            <li><a href="nosotros.html#valores">Valores corporativos</a></li>
+            <li><a href="nosotros.html#certificaciones">Respaldo y registros</a></li>
+            <li><a href="nosotros.html#cumplimiento">Oficial de Cumplimiento</a></li>
           </ul>
         </div>
 
@@ -435,13 +517,13 @@
       <hr class="footer-divider">
 
       <div class="footer-bottom">
-        <p>© 2026 PACIFIC WATERS O.P S.A.S. · NIT 901932430 · Registro de Operador Portuario N.º 2025082218393701</p>
+        <p>© 2026 PACIFIC WATERS O.P. S.A.S. · Operaciones del Pacífico · NIT 901932430 · Buenaventura, Colombia</p>
         <a href="contacto.html" style="color: rgba(255,255,255,0.6); text-decoration: underline;">Política de tratamiento de datos</a>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Escribir por WhatsApp">
+  <a href="contacto.html#contacto-directo" data-whatsapp-link class="whatsapp-fab" aria-label="Atención por WhatsApp" title="Atención por WhatsApp">
     <img src="assets/icons/whatsapp-flotante-38afb.svg" alt="WhatsApp" width="30" height="30">
   </a>
 

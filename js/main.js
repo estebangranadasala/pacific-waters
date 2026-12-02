@@ -1,6 +1,8 @@
 /**
- * Pacific Waters O.P S.A.S. — Interactive Behaviors
+ * Pacific Waters O.P. S.A.S. — Interactive Behaviors
+ * Configurar WHATSAPP_OFFICIAL_NUMBER (ej. "573001234567") cuando Pacific Waters confirme la línea oficial.
  */
+const WHATSAPP_OFFICIAL_NUMBER = '';
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- 1. Mobile Menu Toggle ---
@@ -22,6 +24,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Close mobile nav when clicking an anchor link inside it
+  if (mobileNav) {
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
   // Close mobile nav on escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('open')) {
@@ -30,16 +42,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- 2. Hero Slider (Inicio) ---
+  // --- 2. WhatsApp Links Configuration ---
+  const whatsappLinks = document.querySelectorAll('[data-whatsapp-link]');
+  if (WHATSAPP_OFFICIAL_NUMBER.trim() !== '') {
+    const cleanNumber = WHATSAPP_OFFICIAL_NUMBER.replace(/[^0-9]/g, '');
+    const msg = encodeURIComponent('Hola Pacific Waters, deseo solicitar información sobre soluciones de agua.');
+    const waUrl = `https://wa.me/${cleanNumber}?text=${msg}`;
+    whatsappLinks.forEach((el) => {
+      el.setAttribute('href', waUrl);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
+    });
+    const statusText = document.getElementById('whatsappStatusText');
+    if (statusText) {
+      statusText.textContent = `+${cleanNumber}`;
+    }
+  }
+
+  // --- 3. Hero Slider (Inicio) ---
   const heroSlides = document.querySelectorAll('.hero-slide');
   const heroIndicators = document.querySelectorAll('.hero-indicator-btn');
   const heroCaption = document.getElementById('heroCaption');
 
   if (heroSlides.length > 0) {
     const captions = [
-      '01 / 03 · Bahía de Buenaventura',
-      '02 / 03 · Atención a la motonave en muelle',
-      '03 / 03 · Operación portuaria'
+      '01 / 03 · Soluciones integrales del recurso hídrico',
+      '02 / 03 · Almacenamiento, redes e infraestructura de agua',
+      '03 / 03 · Suministro de agua potable a motonaves'
     ];
 
     let currentSlide = 0;
@@ -78,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function startAutoSlide() {
-      slideInterval = setInterval(nextSlide, 3000);
+      slideInterval = setInterval(nextSlide, 4500);
     }
 
     function resetAutoSlide() {
@@ -93,12 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Initialize first slide & timer
     goToSlide(0);
     startAutoSlide();
   }
 
-  // --- 3. Accordions / Expandables (Nosotros & Certificaciones) ---
+  // --- 4. Accordions / Expandables ---
   const toggleButtons = document.querySelectorAll('[data-toggle-target]');
   toggleButtons.forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -117,12 +145,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 4. Contact Form Handler (contacto.html) ---
+  // --- 5. Preselect service on contacto.html via ?servicio=... ---
+  const selectServicio = document.getElementById('servicio');
+  if (selectServicio && window.location.search) {
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get('servicio');
+    if (requestedService) {
+      Array.from(selectServicio.options).forEach((opt) => {
+        if (opt.value.toLowerCase() === requestedService.toLowerCase()) {
+          selectServicio.value = opt.value;
+        }
+      });
+    }
+  }
+
+  // --- 6. Contact Form Handler (contacto.html) ---
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      // Simple client-side simulation & redirect to confirmacion.html
       const formData = new FormData(contactForm);
       const dataObj = {};
       formData.forEach((value, key) => { dataObj[key] = value; });
@@ -131,72 +172,64 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 5. Confirmation Page Data Display (confirmacion.html) ---
+  // --- 7. Confirmation Page Data Display (confirmacion.html) ---
   const submissionData = sessionStorage.getItem('pacific_contact_submission');
   const serviceChip = document.getElementById('confirmServiceChip');
-  if (submissionData && serviceChip) {
+  const clientTypeChip = document.getElementById('confirmClientTypeChip');
+  if (submissionData) {
     try {
       const parsed = JSON.parse(submissionData);
-      if (parsed.servicio) {
+      if (serviceChip && parsed.servicio) {
         serviceChip.textContent = parsed.servicio;
+      }
+      if (clientTypeChip && parsed.tipoCliente) {
+        clientTypeChip.textContent = parsed.tipoCliente;
       }
     } catch (err) {
       console.warn('Could not parse submission data', err);
     }
   }
 
-  // --- 6. Real-time Contact Direct preview (contacto.html) ---
+  // --- 8. Real-time Contact Summary preview (contacto.html) ---
   const inputNombre = document.getElementById('nombre');
-  const inputEmpresa = document.getElementById('empresa');
   const inputEmail = document.getElementById('email');
   const inputTelefono = document.getElementById('telefono');
-  const selectServicio = document.getElementById('servicio');
   const selectTipoCliente = document.getElementById('tipoCliente');
 
   const liveBox = document.getElementById('liveClientBox');
   const liveName = document.getElementById('liveClientName');
   const liveDetails = document.getElementById('liveClientDetails');
-  const liveTelefono = document.getElementById('liveTelefono');
-  const liveCorreo = document.getElementById('liveCorreo');
 
   function updateLiveContact() {
     if (!liveBox) return;
     const nameVal = inputNombre ? inputNombre.value.trim() : '';
-    const empVal = inputEmpresa ? inputEmpresa.value.trim() : '';
     const emailVal = inputEmail ? inputEmail.value.trim() : '';
     const telVal = inputTelefono ? inputTelefono.value.trim() : '';
     const srvVal = selectServicio && selectServicio.value ? selectServicio.value : '';
     const tipoVal = selectTipoCliente && selectTipoCliente.value ? selectTipoCliente.value : '';
 
-    if (nameVal || empVal || srvVal || tipoVal) {
+    if (nameVal || srvVal || tipoVal || emailVal || telVal) {
       liveBox.style.display = 'block';
-      let title = nameVal;
-      if (empVal) title = title ? `${title} · ${empVal}` : empVal;
-      liveName.textContent = title;
+      liveName.textContent = nameVal || 'Solicitante en registro';
       const details = [];
       if (tipoVal) details.push(tipoVal);
       if (srvVal) details.push(srvVal);
+      if (telVal) details.push(telVal);
       liveDetails.textContent = details.join(' · ');
     } else {
       liveBox.style.display = 'none';
     }
-
-    if (liveTelefono) {
-      liveTelefono.textContent = telVal || 'Por confirmar';
-    }
-    if (liveCorreo) {
-      liveCorreo.textContent = emailVal || 'Por confirmar';
-    }
   }
 
-  [inputNombre, inputEmpresa, inputEmail, inputTelefono, selectServicio, selectTipoCliente].forEach(el => {
+  [inputNombre, inputEmail, inputTelefono, selectServicio, selectTipoCliente].forEach((el) => {
     if (el) {
       el.addEventListener('input', updateLiveContact);
       el.addEventListener('change', updateLiveContact);
     }
   });
+  updateLiveContact();
 
-  // --- Sticky Header Scroll Effect ---
+  // --- 9. Sticky Header Scroll Effect ---
   const siteHeader = document.querySelector('.site-header');
   if (siteHeader) {
     const handleHeaderScroll = () => {
@@ -209,5 +242,4 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', handleHeaderScroll, { passive: true });
     handleHeaderScroll();
   }
-
 });

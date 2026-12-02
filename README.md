@@ -1,72 +1,43 @@
-# Pacific Waters O.P S.A.S. — Sitio Web Oficial
+# Pacific Waters O.P. S.A.S. — Sitio Web Corporativo
 
-Sitio web institucional y de cotizaciones para **Pacific Waters O.P S.A.S.**, operador portuario en Buenaventura, Valle del Cauca, Colombia. Desarrollado fielmente a partir del diseño oficial de Figma (fidelidad 1:1, tokens, tipografías Montserrat & Inter, paleta de color y assets vectoriales).
+Sitio web corporativo y de cotizaciones para **Pacific Waters O.P. S.A.S.** (*Operaciones del Pacífico*), empresa colombiana especializada en **soluciones integrales relacionadas con el agua cruda y potable** desde Buenaventura, Valle del Cauca, hacia mercados nacionales e internacionales.
+
+> **Eslogan de apoyo:** *“El agua nos conecta con el mundo.”*
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
 Pacific Waters Web site/
-├── index.html                   # Página de Inicio (Hero slider, Servicios, Respaldo, Pasos, Nosotros, Valores, CTA)
-├── servicios.html               # Catálogo general de servicios portuarios
-├── nosotros.html                # Historia, Misión, Visión, 10 Valores y Certificación Supertransporte
-├── contacto.html                # Formulario de cotización e información directa
-├── confirmacion.html            # Pantalla de confirmación tras enviar solicitud
-├── servicio-agua.html           # Detalle: 01 · Suministro y comercialización de agua (Servicio Principal)
-├── servicio-abastecimiento.html # Detalle: 02 · Abastecimiento marítimo y combustibles
-├── servicio-maritimos.html      # Detalle: 04 · Servicios marítimos y apoyo a embarcaciones
-├── servicio-ambiental.html      # Detalle: 05 · Gestión ambiental y residuos marítimos
-├── servicio-tecnicos.html       # Detalle: 06 · Mantenimiento, seguridad y servicios técnicos
-├── servicio-logistica.html      # Detalle: 07 · Logística portuaria y alquiler de equipos
+├── index.html                        # Portada centrada en soluciones integrales en agua
+├── servicios.html                    # Portafolio hídrico (8 líneas + bloque de infraestructura y componentes)
+├── nosotros.html                     # Quiénes somos, Misión, Visión 2031, 10 Valores, Respaldo y Oficial de Cumplimiento
+├── contacto.html                     # Formulario de cotización orientado a necesidades de agua
+├── confirmacion.html                 # Confirmación de envío de solicitud
+├── servicio-agua.html                # 01 · Suministro de agua a motonaves (Actividad principal)
+├── servicio-agua-potable.html        # 02 · Comercialización de agua potable
+├── servicio-agua-cruda.html          # 03 · Comercialización de agua cruda
+├── servicio-tratamiento.html         # 04 · Tratamiento y transformación
+├── servicio-envasado.html            # 05 · Envasado y comercialización
+├── servicio-infraestructura.html     # 06 · Infraestructura y logística hídrica
+├── servicio-exportacion.html         # 07 · Exportación
+├── servicio-gestion-hidrica.html     # 08 · Gestión sostenible del recurso hídrico
 ├── css/
-│   └── styles.css               # Hoja de estilos con variables de color, tipografía y diseño responsive
+│   └── styles.css                    # Sistema de diseño, paleta corporativa y reglas responsive
 ├── js/
-│   └── main.js                  # Lógica interactiva (carrusel hero, menú móvil, acordeones, formulario)
-├── assets/
-│   ├── decor/                   # Olas SVG, divisores y elementos gráficos
-│   ├── icons/                   # 65+ íconos vectoriales SVG oficiales
-│   ├── img/                     # 28 fotografías optimizadas en alta resolución
-│   └── logos/                   # Logotipos e isotipos vectoriales (navy, blanco y móvil)
-└── _diseno/
-    ├── capturas/                # Capturas de pantalla de referencia del prototipo Figma
-    ├── design-spec.md           # Especificación técnica completa extraída de Figma
-    └── reference-code.md        # Código fuente de referencia generado por Figma
+│   └── main.js                       # Carrusel hero, menú móvil, preselección de servicios y canal WhatsApp
+└── assets/
+    ├── decor/                        # Olas y recursos gráficos
+    ├── icons/                        # Iconografía vectorial consistente para el universo del agua
+    ├── img/                          # Fotografías optimizadas de agua, tratamiento, envasado e infraestructura
+    └── logos/                        # Logotipo e isotipo originales intactos (blanco, navy y móvil)
 ```
 
 ---
 
-## 🚀 Cómo visualizar el sitio
+## Configuración rápida de datos pendientes de confirmación
 
-1. **Directamente en tu navegador:**
-   - Haz doble clic en el archivo `index.html` para abrirlo en Chrome, Safari, Edge o Firefox.
-2. **Con un servidor local (opcional):**
-   ```bash
-   cd "/Users/user/Downloads/Pacific Waters Web site"
-   python3 -m http.server 3000
-   ```
-   Luego abre en tu navegador: [http://localhost:3000](http://localhost:3000)
-
----
-
-## 🎨 Paleta de Colores y Tokens
-
-- **Navy Profundo:** `#163551` (Títulos, logo, botones, footer)
-- **Deep Navy:** `#0C2136` (Fondos oscuros y gradientes)
-- **Azul Pacífico:** `#2A6F97` (Acentos, palabras destacadas, enlaces)
-- **Azul Océano:** `#6FA8C9` (Detalles sobre fondos oscuros)
-- **Ámbar Boya:** `#D9A441` (Botones de acción primaria y WhatsApp flotante)
-- **Celeste Bruma:** `#E6EFF5` (Círculos de íconos y tarjetas secundarias)
-- **Blanco Cálido:** `#FAF6F5` (Fondo principal de página)
-- **Gris Niebla:** `#E3E7EB` (Bordes y divisores)
-- **Gris Acero:** `#6B7A89` (Textos secundarios)
-
----
-
-## 📄 Certificación y Datos Legales
-
-- **Razón Social:** PACIFIC WATERS O.P S.A.S.
-- **NIT:** 901932430
-- **Registro de Operador Portuario:** N.º 2025082218393701 (Superintendencia de Transporte)
-- **Zona Portuaria:** Buenaventura, Valle del Cauca, Colombia
-- **Vigencia:** 24 de octubre de 2025 hasta octubre de 2030 (26 servicios autorizados)
+1. **Número oficial de WhatsApp:** editar la constante `WHATSAPP_OFFICIAL_NUMBER` en la línea 5 de `js/main.js` (ej. `'573001234567'`). Todos los botones con `data-whatsapp-link` y el botón flotante se activarán automáticamente.
+2. **Oficial de Cumplimiento / Compliance Officer:** completar nombre y canales oficiales en la sección `#cumplimiento` de `nosotros.html`.
+3. **Teléfono y correo comercial:** actualizar en `contacto.html` y en el bloque de footer de las páginas.

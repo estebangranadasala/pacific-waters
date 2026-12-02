@@ -385,7 +385,7 @@ a {
   border-radius: 12px;
   padding: 12px 0;
   box-shadow: 0 12px 32px rgba(22, 53, 81, 0.12);
-  min-width: 260px;
+  min-width: 296px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);

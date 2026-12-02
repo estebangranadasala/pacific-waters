@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solicitud Enviada — Pacific Waters O.P S.A.S.</title>
-  <meta name="description" content="Hemos recibido su solicitud de cotización. Nuestro equipo se pondrá en contacto a la brevedad.">
+  <title>Solicitud Recibida — Pacific Waters O.P. S.A.S.</title>
+  <meta name="description" content="Hemos recibido su solicitud de cotización. Nuestro equipo revisará su requerimiento de agua y se pondrá en contacto a la brevedad.">
   <link rel="icon" type="image/svg+xml" href="assets/logos/isotipo-blanco-c1143.svg">
   <link rel="stylesheet" href="css/styles.css">
   <style>
@@ -55,6 +55,9 @@
       align-items: center;
       gap: 8px;
     }
+    @media (min-width: 992px) {
+      .desktop-cta { display: flex !important; }
+    }
   </style>
 </head>
 <body>
@@ -63,10 +66,9 @@
   <header class="site-header header-light">
     <div class="container header-inner">
       <a href="index.html" class="header-logo" aria-label="Pacific Waters Inicio">
-        <img src="assets/logos/logo-vertical-navy-88ded.svg" alt="Pacific Waters OP Logo" width="60" height="86">
+        <img src="assets/logos/logo-vertical-navy-88ded.svg" alt="Pacific Waters Logo" width="60" height="86">
       </a>
 
-      <!-- Desktop Navigation -->
       <nav class="nav-desktop">
         <a href="index.html" class="nav-link">Inicio</a>
         <div class="dropdown">
@@ -75,17 +77,18 @@
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div class="dropdown-menu">
-            <a href="servicio-agua.html" class="dropdown-item">01 · Suministro de agua</a>
-            <a href="servicio-abastecimiento.html" class="dropdown-item">02 · Abastecimiento marítimo</a>
-            <a href="servicio-operaciones.html" class="dropdown-item">03 · Operaciones portuarias</a>
-            <a href="servicio-maritimos.html" class="dropdown-item">04 · Servicios marítimos</a>
-            <a href="servicio-ambiental.html" class="dropdown-item">05 · Gestión ambiental</a>
-            <a href="servicio-tecnicos.html" class="dropdown-item">06 · Servicios técnicos</a>
-            <a href="servicio-logistica.html" class="dropdown-item">07 · Logística portuaria</a>
+            <a href="servicio-agua.html" class="dropdown-item">01 · Suministro a motonaves</a>
+            <a href="servicio-agua-potable.html" class="dropdown-item">02 · Agua potable</a>
+            <a href="servicio-agua-cruda.html" class="dropdown-item">03 · Agua cruda</a>
+            <a href="servicio-tratamiento.html" class="dropdown-item">04 · Tratamiento y transformación</a>
+            <a href="servicio-envasado.html" class="dropdown-item">05 · Envasado y comercialización</a>
+            <a href="servicio-infraestructura.html" class="dropdown-item">06 · Infraestructura y logística</a>
+            <a href="servicio-exportacion.html" class="dropdown-item">07 · Exportación</a>
+            <a href="servicio-gestion-hidrica.html" class="dropdown-item">08 · Gestión sostenible del agua</a>
           </div>
         </div>
         <a href="nosotros.html" class="nav-link">Nosotros</a>
-        <a href="nosotros.html#certificaciones" class="nav-link">Certificaciones</a>
+        <a href="nosotros.html#certificaciones" class="nav-link">Respaldo</a>
         <a href="contacto.html" class="nav-link">Contáctanos</a>
       </nav>
 
@@ -101,11 +104,36 @@
     </div>
   </header>
 
-  <style>
-    @media (min-width: 992px) {
-      .desktop-cta { display: flex !important; }
-    }
-  </style>
+  <!-- ==================== MOBILE MENU OVERLAY ==================== -->
+  <div id="mobileNav" class="mobile-nav-overlay">
+    <div>
+      <div class="mobile-menu-header">
+        <img src="assets/logos/logo-vertical-blanco-movil-845d2.svg" alt="Pacific Waters" height="50">
+        <button id="mobileClose" class="mobile-close-btn" aria-label="Cerrar menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-links">
+        <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link"><span>Inicio</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li class="mobile-nav-item"><a href="servicios.html" class="mobile-nav-link"><span>Servicios</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li class="mobile-nav-item"><a href="nosotros.html" class="mobile-nav-link"><span>Nosotros</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li class="mobile-nav-item"><a href="nosotros.html#certificaciones" class="mobile-nav-link"><span>Respaldo</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li class="mobile-nav-item"><a href="contacto.html" class="mobile-nav-link"><span>Contáctanos</span><svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <a href="contacto.html" class="btn btn-primary" style="width: 100%; margin-bottom: 24px;">
+        Solicitar cotización
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p style="color: rgba(255,255,255,0.85); font-size: 0.875rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <img src="assets/icons/ubicacion-blanco-a2f73.svg" alt="" width="16" height="16">
+        Buenaventura, Valle del Cauca · Colombia
+      </p>
+    </div>
+  </div>
 
   <!-- ==================== CONFIRMATION CARD ==================== -->
   <main class="confirm-section">
@@ -114,22 +142,22 @@
         <img src="assets/icons/check-circulo-957b5.svg" alt="Confirmado" width="48" height="48">
       </div>
 
-      <span class="eyebrow" style="color: var(--azul-pacifico); display: block; margin-bottom: 8px;">SOLICITUD ENVIADA</span>
+      <span class="eyebrow" style="color: var(--azul-pacifico); display: block; margin-bottom: 8px;">SOLICITUD REGISTRADA</span>
       <h2 class="h2" style="margin-bottom: 16px;">
-        Recibimos <span class="highlight-blue">su solicitud</span>
+        Recibimos <span class="highlight-blue">su requerimiento</span>
       </h2>
       <p class="body-l" style="color: var(--gris-acero); max-width: 520px; margin: 0 auto;">
-        Gracias por escribirnos. Revisaremos la información y nos pondremos en contacto con usted para coordinar su cotización.
+        Gracias por escribir a Pacific Waters. Revisaremos los detalles de su necesidad de agua y nos pondremos en contacto con usted para coordinar su cotización.
       </p>
 
       <div class="confirm-chips">
         <div class="confirm-chip">
           <img src="assets/icons/documento-81d42.svg" alt="" width="16" height="16">
-          <span>Cotización</span>
+          <span id="confirmClientTypeChip">Cotización</span>
         </div>
         <div class="confirm-chip">
           <img src="assets/icons/gota-chip-e529f.svg" alt="" width="16" height="16">
-          <span id="confirmServiceChip">Suministro y comercialización de agua</span>
+          <span id="confirmServiceChip">Suministro de agua a motonaves</span>
         </div>
       </div>
 
@@ -139,7 +167,7 @@
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="servicios.html" class="btn btn-secondary">
-          Ver servicios
+          Ver portafolio hídrico
         </a>
       </div>
     </div>
@@ -152,11 +180,14 @@
     <div class="container footer-content">
       <div class="footer-grid">
         <div>
-          <a href="index.html" style="display: block; margin-bottom: 24px;">
+          <a href="index.html" style="display: block; margin-bottom: 20px;">
             <img src="assets/logos/logo-vertical-blanco-4a762.svg" alt="Pacific Waters" width="84" height="120">
           </a>
-          <p class="body-s" style="color: rgba(255, 255, 255, 0.72); max-width: 320px; margin-bottom: 24px;">
-            Operador portuario en Buenaventura. Comercialización de agua a motonaves u otros clientes.
+          <p class="body-s" style="color: rgba(255, 255, 255, 0.78); max-width: 320px; margin-bottom: 12px;">
+            Soluciones integrales relacionadas con el agua cruda y potable: abastecimiento, tratamiento, almacenamiento, distribución y comercialización.
+          </p>
+          <p style="color: var(--ambar-boya); font-size: 0.8125rem; font-style: italic; margin-bottom: 20px;">
+            “El agua nos conecta con el mundo.”
           </p>
           <p style="color: rgba(255,255,255,0.85); font-size: 0.875rem; display: flex; align-items: center; gap: 10px;">
             <img src="assets/icons/ubicacion-footer-92d65.svg" alt="" width="16" height="16">
@@ -165,25 +196,27 @@
         </div>
 
         <div>
-          <p class="footer-col-title">SERVICIOS</p>
+          <p class="footer-col-title">PORTAFOLIO HÍDRICO</p>
           <ul class="footer-links">
-            <li><a href="servicio-agua.html">Suministro y comercialización de agua</a></li>
-            <li><a href="servicio-abastecimiento.html">Abastecimiento marítimo</a></li>
-            <li><a href="servicio-operaciones.html">Operaciones portuarias</a></li>
-            <li><a href="servicio-maritimos.html">Servicios marítimos</a></li>
-            <li><a href="servicio-ambiental.html">Gestión ambiental</a></li>
-            <li><a href="servicio-tecnicos.html">Servicios técnicos</a></li>
-            <li><a href="servicio-logistica.html">Logística portuaria</a></li>
+            <li><a href="servicio-agua.html">Suministro de agua a motonaves</a></li>
+            <li><a href="servicio-agua-potable.html">Comercialización de agua potable</a></li>
+            <li><a href="servicio-agua-cruda.html">Comercialización de agua cruda</a></li>
+            <li><a href="servicio-tratamiento.html">Tratamiento y transformación</a></li>
+            <li><a href="servicio-envasado.html">Envasado y comercialización</a></li>
+            <li><a href="servicio-infraestructura.html">Infraestructura y logística</a></li>
+            <li><a href="servicio-exportacion.html">Exportación</a></li>
+            <li><a href="servicio-gestion-hidrica.html">Gestión sostenible del recurso hídrico</a></li>
           </ul>
         </div>
 
         <div>
           <p class="footer-col-title">EMPRESA</p>
           <ul class="footer-links">
-            <li><a href="nosotros.html">Nosotros</a></li>
-            <li><a href="nosotros.html#mision-vision">Misión y visión</a></li>
-            <li><a href="nosotros.html#valores">Valores</a></li>
-            <li><a href="nosotros.html#certificaciones">Certificaciones</a></li>
+            <li><a href="nosotros.html">Quiénes somos</a></li>
+            <li><a href="nosotros.html#mision-vision">Misión y Visión 2031</a></li>
+            <li><a href="nosotros.html#valores">Valores corporativos</a></li>
+            <li><a href="nosotros.html#certificaciones">Respaldo y registros</a></li>
+            <li><a href="nosotros.html#cumplimiento">Oficial de Cumplimiento</a></li>
           </ul>
         </div>
 
@@ -204,13 +237,13 @@
       <hr class="footer-divider">
 
       <div class="footer-bottom">
-        <p>© 2026 PACIFIC WATERS O.P S.A.S. · NIT 901932430 · Registro de Operador Portuario N.º 2025082218393701</p>
+        <p>© 2026 PACIFIC WATERS O.P. S.A.S. · Operaciones del Pacífico · NIT 901932430 · Buenaventura, Colombia</p>
         <a href="contacto.html" style="color: rgba(255,255,255,0.6); text-decoration: underline;">Política de tratamiento de datos</a>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Escribir por WhatsApp">
+  <a href="contacto.html#contacto-directo" data-whatsapp-link class="whatsapp-fab" aria-label="Atención por WhatsApp" title="Atención por WhatsApp">
     <img src="assets/icons/whatsapp-flotante-38afb.svg" alt="WhatsApp" width="30" height="30">
   </a>
 
