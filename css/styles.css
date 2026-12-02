@@ -1399,6 +1399,9 @@ a {
     padding-top: 112px;
     padding-bottom: 72px;
   }
+  .hero-slide::after {
+    background: linear-gradient(90deg, rgba(12, 33, 54, 0.88) 0%, rgba(22, 53, 81, 0.72) 62%, rgba(22, 53, 81, 0.35) 100%);
+  }
   .hero-glass-card {
     max-width: 100%;
     width: 100%;
