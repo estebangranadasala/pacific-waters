@@ -39,5 +39,4 @@ Pacific Waters Web site/
 ## Configuración rápida de datos pendientes de confirmación
 
 1. **Número oficial de WhatsApp:** editar la constante `WHATSAPP_OFFICIAL_NUMBER` en la línea 5 de `js/main.js` (ej. `'573001234567'`). Todos los botones con `data-whatsapp-link` y el botón flotante se activarán automáticamente.
-2. **Oficial de Cumplimiento / Compliance Officer:** completar nombre y canales oficiales en la sección `#cumplimiento` de `nosotros.html`.
-3. **Teléfono y correo comercial:** actualizar en `contacto.html` y en el bloque de footer de las páginas.
+2. **Teléfono y correo comercial:** actualizar en `contacto.html` y en el bloque de footer de las páginas.
