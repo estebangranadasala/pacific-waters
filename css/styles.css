@@ -811,18 +811,22 @@ a {
   }
 
   .featured-water-tiles {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
+    align-items: stretch;
   }
 
   .featured-water-tile {
-    padding: 12px 14px;
+    padding: 12px 12px;
     gap: 10px;
+    min-width: 0;
+    height: 100%;
   }
 
   .featured-water-tile .tile-title {
-    font-size: 0.875rem;
-    white-space: nowrap;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    white-space: normal;
   }
 
   .featured-water-tile .tile-sub {
