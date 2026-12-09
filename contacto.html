@@ -196,7 +196,12 @@
             Complete los datos básicos para identificar el tipo de solución en agua que necesita. Los campos marcados con * son obligatorios.
           </p>
 
-          <form id="contactForm">
+          <form id="contactForm" action="https://formsubmit.co/comercialpacificwateropsas@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva solicitud de cotización — Pacific Waters">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://estebangranadasala.github.io/pacific-waters/confirmacion.html">
+            <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
             <!-- Row 1: Tipo de Solicitante & Nombre / Razón Social -->
             <div class="form-row">
               <div class="form-group" style="margin-bottom: 0;">
@@ -258,8 +263,10 @@
               </label>
             </div>
 
+            <div id="formStatusMessage" style="display: none; margin-bottom: 20px; padding: 14px 16px; border-radius: 10px; font-size: 0.9375rem;"></div>
+
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
-              <button type="submit" class="btn btn-primary" style="padding: 15px 32px;">
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="padding: 15px 32px;">
                 Solicitar cotización
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M9 3.75L14.25 9L9 14.25" stroke="#163551" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>

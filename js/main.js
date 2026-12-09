@@ -162,13 +162,78 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- 6. Contact Form Handler (contacto.html) ---
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    const submitBtn = document.getElementById('contactSubmitBtn');
+    const statusMsg = document.getElementById('formStatusMessage');
+    const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      if (statusMsg) {
+        statusMsg.style.display = 'none';
+      }
+
       const formData = new FormData(contactForm);
+      if (formData.get('_honey')) {
+        return;
+      }
+
       const dataObj = {};
       formData.forEach((value, key) => { dataObj[key] = value; });
-      sessionStorage.setItem('pacific_contact_submission', JSON.stringify(dataObj));
-      window.location.href = 'confirmacion.html';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+        submitBtn.textContent = 'Enviando solicitud...';
+      }
+
+      const payload = {
+        'Tipo de solicitante': dataObj.tipoCliente || '',
+        'Nombre o razón social': dataObj.nombre || '',
+        'Correo electrónico': dataObj.email || '',
+        'Teléfono de contacto': dataObj.telefono || '',
+        'Tipo de necesidad': dataObj.servicio || '',
+        'Descripción del requerimiento': dataObj.descripcion || '',
+        'Autorización de datos': 'Aceptada',
+        _subject: `Nueva cotización (${dataObj.servicio || 'Consulta'}) — ${dataObj.nombre || 'Cliente'}`,
+        _replyto: dataObj.email || '',
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/comercialpacificwateropsas@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+          throw new Error(result.message || 'No se pudo enviar el formulario.');
+        }
+
+        sessionStorage.setItem('pacific_contact_submission', JSON.stringify(dataObj));
+        window.location.href = 'confirmacion.html';
+      } catch (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+        if (statusMsg) {
+          statusMsg.style.display = 'block';
+          statusMsg.style.backgroundColor = '#FEF2F2';
+          statusMsg.style.border = '1px solid #FCA5A5';
+          statusMsg.style.color = '#991B1B';
+          statusMsg.textContent = window.location.protocol === 'file:'
+            ? 'Para enviar correos, el sitio debe abrirse desde la web (por ejemplo en GitHub Pages) y no como archivo local.'
+            : 'Ocurrió un inconveniente al enviar su solicitud. Por favor intente nuevamente en unos segundos.';
+        }
+      }
     });
   }
 
