@@ -293,20 +293,13 @@ a {
 
 /* Dark header (home page) */
 .site-header.header-dark {
-  background-color: transparent;
+  background: linear-gradient(180deg, rgba(12, 33, 54, 0.42) 0%, rgba(12, 33, 54, 0) 100%);
   color: var(--blanco);
   border-bottom: none;
 }
 
-.site-header.header-dark:not(.scrolled) .nav-link {
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75), 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-
-.site-header.header-dark:not(.scrolled) .header-logo img {
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-}
-
 .site-header.header-dark.scrolled {
+  background: none;
   background-color: rgba(12, 33, 54, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -352,8 +345,8 @@ a {
 
 .nav-link {
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.9375rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
   padding: 8px 0;
   position: relative;
   display: inline-flex;
