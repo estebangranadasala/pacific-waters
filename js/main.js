@@ -2,7 +2,7 @@
  * Pacific Waters O.P. S.A.S. — Interactive Behaviors
  * Configurar WHATSAPP_OFFICIAL_NUMBER (ej. "573001234567") cuando Pacific Waters confirme la línea oficial.
  */
-const WHATSAPP_OFFICIAL_NUMBER = '';
+const WHATSAPP_OFFICIAL_NUMBER = '573243315015';
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- 1. Mobile Menu Toggle ---
@@ -55,7 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const statusText = document.getElementById('whatsappStatusText');
     if (statusText) {
-      statusText.textContent = `+${cleanNumber}`;
+      statusText.textContent = cleanNumber.startsWith('57') && cleanNumber.length === 12
+        ? `+57 ${cleanNumber.slice(2, 5)} ${cleanNumber.slice(5, 8)} ${cleanNumber.slice(8)}`
+        : `+${cleanNumber}`;
     }
   }
 
